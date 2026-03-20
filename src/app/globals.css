@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #0F172A;
+  --color-surface: #1E293B;
+  --color-border: rgba(45, 212, 191, 0.2);
+  --color-foreground: #F1F5F9;
+  --color-primary: #2DD4BF;
+  --color-secondary: #38BDF8;
+  --color-accent: #14B8A6;
+  --color-success: #10b981;
+  --color-error: #ef4444;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  /* A very subtle mint gradient hint in the top left and bottom right */
+  background-image: 
+    radial-gradient(circle at 10% 10%, rgba(45, 212, 191, 0.05), transparent 50%),
+    radial-gradient(circle at 90% 90%, rgba(56, 189, 248, 0.05), transparent 50%);
+  color: var(--color-foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+  letter-spacing: -0.01em;
+}
+
+* {
+  @apply transition-colors duration-300;
+}
+
+@layer components {
+  /* Minimalist modern surface cards */
+  .glass-card {
+    @apply relative rounded-2xl bg-surface border border-primary/20 shadow-lg transition-all duration-300 ease-in-out hover:border-primary/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold text-slate-900 bg-primary shadow-lg shadow-primary/20 transition-all duration-300 ease-out hover:scale-105 hover:bg-accent hover:shadow-primary/40 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold text-primary bg-transparent border border-primary/30 transition-all duration-300 ease-out hover:bg-primary/10 hover:border-primary/50 active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-slate-700 bg-slate-800/50 px-4 py-3 text-sm text-textMain placeholder:text-slate-500 transition-all duration-300 focus:border-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/20 hover:border-slate-600;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+
+  /* Minimal select dropdown */
+  .select {
+    @apply input-field cursor-pointer appearance-none;
+  }
+
+  .select option {
+    @apply bg-surface text-textMain py-2;
+  }
+
+  /* Remove flashy animations for a cleaner SaaS look */
+  .history-bg {
+    @apply bg-surface border border-slate-700;
+  }
+
+  .history-card {
+    @apply glass-card hover:border-secondary/40;
+  }
+}
+
+/* Skeleton */
+@keyframes shimmer {
+  0% {
+    background-position: -1200px 0;
+  }
+  100% {
+    background-position: 1200px 0;
+  }
+}
+
+.skeleton {
+  @apply rounded-xl bg-white/10;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.03) 100%);
+  background-size: 1200px 100%;
+  animation: shimmer 1.6s infinite;
+}
